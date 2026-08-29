@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cibele Sushi
 
-## Getting Started
+Cardápio digital / landing page da Cibele Sushi. Next.js + TypeScript + Tailwind CSS, sem backend — pedidos são feitos via WhatsApp.
 
-First, run the development server:
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## O que editar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todo o conteúdo do site fica em dois arquivos, sem precisar mexer nos componentes:
 
-## Learn More
+- **`src/config.ts`** — nome, WhatsApp, Instagram, endereço, horário, textos.
+- **`src/data/menu.ts`** — produtos do cardápio (nome, descrição, preço, categoria, imagem).
+- **`src/data/gallery.ts`** — fotos da galeria.
 
-To learn more about Next.js, take a look at the following resources:
+### Cardápio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cada item do cardápio tem `placeholder: true | false`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `placeholder: false` → produto real, aparece no site com botão **Pedir** (abre o WhatsApp com a mensagem pronta).
+- `placeholder: true` → produto de demonstração, aparece marcado como **Em breve** e não pode ser pedido. Use para mostrar o layout de uma categoria até ter os produtos reais definidos.
 
-## Deploy on Vercel
+Para adicionar uma foto a um produto, coloque o arquivo em `public/` e defina `image: "/nome-do-arquivo.jpg"` no item — sem imagem, o card mostra um placeholder visual "Foto em breve".
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### WhatsApp
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O número fica em `WHATSAPP_NUMBER` (formato internacional, só dígitos) em `src/config.ts`. Não há outro lugar no código com o número — troque só ali.
+
+### Instagram / endereço / horário
+
+`INSTAGRAM_HANDLE` e o bloco `location` em `src/config.ts` estão com placeholders claramente marcados. Atualize quando os dados reais estiverem definidos; o campo `location.mapsEmbedUrl` já está preparado para receber o link de embed do Google Maps.
+
+## Build
+
+```bash
+npm run build
+```
+
+## Deploy
+
+Projeto pronto para deploy na Vercel (subdomínio gratuito, sem compra de domínio):
+
+1. Suba este repositório para o GitHub.
+2. Em [vercel.com/new](https://vercel.com/new), importe o repositório.
+3. Deploy automático — a Vercel detecta o Next.js sem configuração extra.
+4. Ajuste o domínio do projeto na Vercel para `cibelesushi` (gera `cibelesushi.vercel.app`).
