@@ -85,14 +85,15 @@ export const menu: MenuItem[] = [
     placeholder: true,
   },
 
-  // ── Especiais — demonstração ────────────────────────────────────────────
+  // ── Especiais — dados reais ─────────────────────────────────────────────
   {
-    id: "demo-onigiri",
+    id: "onigiri",
     name: "Onigiri",
-    description: "Bolinho de arroz recheado, envolto em alga nori. Item de demonstração.",
-    price: 12.9,
+    description: "Bolinho de arroz recheado, envolto em alga nori.",
+    price: 20.0,
     category: "especiais",
-    placeholder: true,
+    // TODO: falta a foto real em public/menu/onigiri.jpg — ver instruções no README.
+    placeholder: false,
   },
 
   // ── Bebidas — demonstração ──────────────────────────────────────────────
