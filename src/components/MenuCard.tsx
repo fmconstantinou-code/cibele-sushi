@@ -1,9 +1,14 @@
+"use client";
+
 import type { MenuItem } from "@/data/menu";
 import { formatPrice } from "@/lib/format";
-import { orderUrlForItem } from "@/lib/whatsapp";
-import { FishIcon } from "@/components/icons";
+import { useCart } from "@/context/CartContext";
+import { FishIcon, MinusIcon, PlusIcon } from "@/components/icons";
 
 export default function MenuCard({ item }: { item: MenuItem }) {
+  const cart = useCart();
+  const inCart = cart.items.find((entry) => entry.id === item.id);
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface transition-colors hover:border-accent/50">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-2">
@@ -41,15 +46,34 @@ export default function MenuCard({ item }: { item: MenuItem }) {
             <span className="cursor-not-allowed rounded-full border border-line px-5 py-2 text-sm text-muted">
               Em breve
             </span>
+          ) : inCart ? (
+            <div className="flex items-center gap-3 rounded-full border border-accent/60 px-2 py-1.5">
+              <button
+                type="button"
+                aria-label={`Diminuir quantidade de ${item.name}`}
+                onClick={() => cart.setQuantity(item.id, inCart.quantity - 1)}
+                className="flex h-6 w-6 items-center justify-center text-paper hover:text-accent"
+              >
+                <MinusIcon className="h-3.5 w-3.5" />
+              </button>
+              <span className="w-3 text-center text-sm text-paper">{inCart.quantity}</span>
+              <button
+                type="button"
+                aria-label={`Aumentar quantidade de ${item.name}`}
+                onClick={() => cart.addItem(item)}
+                className="flex h-6 w-6 items-center justify-center text-paper hover:text-accent"
+              >
+                <PlusIcon className="h-3.5 w-3.5" />
+              </button>
+            </div>
           ) : (
-            <a
-              href={orderUrlForItem(item)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => cart.addItem(item)}
               className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-2"
             >
-              Pedir
-            </a>
+              Adicionar
+            </button>
           )}
         </div>
       </div>

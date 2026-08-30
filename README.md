@@ -1,6 +1,6 @@
 # Cibele Sushi
 
-Cardápio digital / landing page da Cibele Sushi. Next.js + TypeScript + Tailwind CSS, sem backend — pedidos são feitos via WhatsApp.
+Cardápio digital / landing page da Cibele Sushi. Next.js + TypeScript + Tailwind CSS, sem backend — o cliente monta o pedido num carrinho no próprio site e finaliza pelo WhatsApp.
 
 ## Rodando localmente
 
@@ -23,10 +23,18 @@ Todo o conteúdo do site fica em dois arquivos, sem precisar mexer nos component
 
 Cada item do cardápio tem `placeholder: true | false`.
 
-- `placeholder: false` → produto real, aparece no site com botão **Pedir** (abre o WhatsApp com a mensagem pronta).
-- `placeholder: true` → produto de demonstração, aparece marcado como **Em breve** e não pode ser pedido. Use para mostrar o layout de uma categoria até ter os produtos reais definidos.
+- `placeholder: false` → produto real, aparece no site com botão **Adicionar** (vai para o carrinho).
+- `placeholder: true` → produto de demonstração, aparece marcado como **Em breve** e não pode ser adicionado ao carrinho. Use para mostrar o layout de uma categoria até ter os produtos reais definidos.
 
 Para adicionar uma foto a um produto, coloque o arquivo em `public/` e defina `image: "/nome-do-arquivo.jpg"` no item — sem imagem, o card mostra um placeholder visual "Foto em breve".
+
+### Carrinho e pedido pelo WhatsApp
+
+Ao clicar em **Adicionar**, o produto vai para um carrinho (ícone no topo do site, com contador). No carrinho o cliente ajusta quantidades e clica em **Finalizar pedido**, preenche nome, bloco, apartamento e forma de pagamento, e só então o WhatsApp abre com a mensagem completa (itens, total, dados de entrega e pagamento) pronta para enviar. Não há processamento de pagamento no site — é só uma informação incluída na mensagem, o pagamento em si acontece na entrega.
+
+- Formas de pagamento: lista `PAYMENT_METHODS` em `src/config.ts`.
+- Lógica do carrinho: `src/context/CartContext.tsx` (estado fica salvo no navegador do cliente via `localStorage`, sobrevive a recarregar a página).
+- Texto da mensagem final: `cartOrderUrl` em `src/lib/whatsapp.ts`.
 
 ### WhatsApp
 

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/config";
 import WhatsappFloatingButton from "@/components/WhatsappFloatingButton";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
 import "./globals.css";
 
 const inter = Inter({
@@ -42,8 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink text-paper">
-        {children}
-        <WhatsappFloatingButton />
+        <CartProvider>
+          {children}
+          <CartDrawer />
+          <WhatsappFloatingButton />
+        </CartProvider>
       </body>
     </html>
   );

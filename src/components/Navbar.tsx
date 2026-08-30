@@ -4,6 +4,7 @@ import { useState } from "react";
 import { nav, site } from "@/config";
 import { generalOrderUrl } from "@/lib/whatsapp";
 import { CloseIcon, MenuIcon } from "@/components/icons";
+import CartButton from "@/components/cart/CartButton";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -33,17 +34,21 @@ export default function Navbar() {
           >
             Pedir agora
           </a>
+          <CartButton />
         </nav>
 
-        <button
-          type="button"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center text-paper md:hidden"
-        >
-          {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <CartButton />
+          <button
+            type="button"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center text-paper"
+          >
+            {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {open && (

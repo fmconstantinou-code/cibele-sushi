@@ -57,3 +57,9 @@ export const nav = [
   { label: "Sobre", href: "#sobre" },
   { label: "Contato", href: "#contato" },
 ];
+
+/**
+ * Formas de pagamento oferecidas ao finalizar o pedido no carrinho.
+ * O pagamento em si acontece na entrega — o site só informa a preferência no pedido do WhatsApp.
+ */
+export const PAYMENT_METHODS = ["Pix", "Cartão (na entrega)", "Dinheiro"];
