@@ -44,6 +44,7 @@ export const menu: MenuItem[] = [
     description: "Cone de alga nori com arroz temperado e salmão fresco, cru ou grelhado à sua escolha.",
     price: 32.0,
     category: "sushis",
+    image: "/menu/temaki.jpg",
     placeholder: false,
   },
   {
@@ -52,6 +53,7 @@ export const menu: MenuItem[] = [
     description: "Cubos de salmão marinado sobre arroz, finalizados com maionese e cebolinha, cru ou grelhado.",
     price: 38.0,
     category: "sushis",
+    image: "/menu/poke-salmao.jpg",
     placeholder: false,
   },
   {
@@ -60,6 +62,7 @@ export const menu: MenuItem[] = [
     description: "12 peças empanadas e crocantes, com recheio cremoso e um toque agridoce.",
     price: 32.0,
     category: "sushis",
+    image: "/menu/hot-roll.jpg",
     placeholder: false,
   },
   {
@@ -68,6 +71,7 @@ export const menu: MenuItem[] = [
     description: "Temaki empanado e frito, crocante por fora, coberto com molhos especiais.",
     price: 40.0,
     category: "sushis",
+    image: "/menu/temaki-frito.jpg",
     placeholder: false,
   },
 
